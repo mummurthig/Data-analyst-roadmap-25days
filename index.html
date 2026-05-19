@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25-Day Data Analyst Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c10;
+  --bg2: #0f1218;
+  --bg3: #151921;
+  --bg4: #1c2230;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f2f7;
+  --text2: #8a92a8;
+  --text3: #535b70;
+  --py: #00d9a3;
+  --py-dim: rgba(0,217,163,0.12);
+  --sql: #4a9eff;
+  --sql-dim: rgba(74,158,255,0.12);
+  --ana: #a78bfa;
+  --ana-dim: rgba(167,139,250,0.12);
+  --viz: #f59e0b;
+  --viz-dim: rgba(245,158,11,0.12);
+  --job: #f97316;
+  --job-dim: rgba(249,115,22,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ── HEADER ── */
+.header {
+  position: relative;
+  z-index: 10;
+  padding: 3rem 2rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.badge-green { color: var(--py); border-color: rgba(0,217,163,0.3); background: var(--py-dim); }
+.badge-blue  { color: var(--sql); border-color: rgba(74,158,255,0.3); background: var(--sql-dim); }
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+h1 span { color: var(--py); }
+.subtitle {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  color: var(--text2);
+  max-width: 480px;
+  line-height: 1.7;
+}
+.stats-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  display: block;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── SKILL PROGRESS ── */
+.skills-bar-section {
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 10;
+}
+.skills-inner {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+.skill-item { }
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.skill-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  letter-spacing: 0.02em;
+}
+.skill-pct {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+.skill-track {
+  height: 3px;
+  background: var(--bg4);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── LEGEND ── */
+.legend {
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  padding: 0 2rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text2);
+  cursor: default;
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── PHASES ── */
+.phases {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 2rem;
+  position: relative;
+  z-index: 10;
+}
+.phase-block { margin-bottom: 2rem; }
+.phase-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.phase-line { flex: 1; height: 1px; background: var(--border); }
+.phase-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+@media(max-width:700px){
+  .days-grid { grid-template-columns: repeat(3,1fr); }
+}
+@media(max-width:460px){
+  .days-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+/* ── DAY CARD ── */
+.day-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.day-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: var(--radius-sm);
+}
+.day-card:hover { transform: translateY(-2px); background: var(--bg3); }
+.day-card:hover::after { opacity: 1; }
+.day-card.active { border-width: 1.5px; }
+.day-n {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.day-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+}
+.day-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 10px;
+}
+
+/* ── DETAIL PANEL ── */
+.detail-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+  position: relative;
+  z-index: 10;
+}
+.detail-panel {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: none;
+  animation: panelIn 0.25s ease;
+}
+.detail-panel.show { display: block; }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.panel-header {
+  padding: 1.5rem 1.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.panel-title-group { flex: 1; }
+.panel-day-badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.panel-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 6px;
+  line-height: 1.3;
+}
+.panel-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ── TOPIC BLOCKS ── */
+.topics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+@media(max-width:600px){ .topics-grid { grid-template-columns: 1fr; } }
+.topic-block {
+  background: var(--bg2);
+  padding: 1.25rem 1.5rem;
+}
+.topic-block-h {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.topic-list { list-style: none; }
+.topic-list li {
+  font-size: 13px;
+  color: var(--text2);
+  padding: 3px 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.55;
+}
+.topic-list li::before {
+  content: '›';
+  color: var(--text3);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── PANEL FOOTER ── */
+.panel-footer {
+  padding: 1.25rem 1.75rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.footer-hours {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+}
+.footer-hours-label {
+  font-size: 12px;
+  color: var(--text3);
+  white-space: nowrap;
+}
+.hours-track {
+  flex: 1;
+  height: 4px;
+  background: var(--bg4);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.hours-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+.hours-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tip-box {
+  flex: 2;
+  min-width: 220px;
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--text2);
+  line-height: 1.65;
+  border-left: 2px solid;
+}
+.tip-box strong { color: var(--text); font-weight: 500; }
+.nav-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 1rem;
+  padding: 0 1.75rem 1.5rem;
+}
+.nav-btn {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+  flex: 1;
+}
+.nav-btn:hover:not(:disabled) { background: var(--bg4); color: var(--text); border-color: var(--border2); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="badge-row">
+    <span class="badge badge-green">2025 Batch Fresher</span>
+    <span class="badge badge-blue">Job Ready in 30 Days</span>
+  </div>
+  <div class="header-top">
+    <div>
+      <h1>25-Day Data Analyst<br><span>Prep Roadmap</span> 2026</h1>
+      <p class="subtitle">A complete day-by-day study plan covering Python, SQL, Statistics, Visualisation, and Job Prep. 7+ hours per day. Click any day to see the full plan.</p>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num">25</span><span class="stat-label">Days</span></div>
+    <div class="stat"><span class="stat-num">175+</span><span class="stat-label">Study hours</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Core Skills</span></div>
+    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Portfolio Projects</span></div>
+  </div>
+</header>
+
+<!-- SKILL PROGRESS -->
+<section class="skills-bar-section">
+  <div class="skills-inner">
+    <div class="skill-item">
+      <div class="skill-top">
+        <span class="skill-name">Python</span>
+        <span class="skill-pct" id="py-pct" style="color:var(--py)">0%</span>
+      </div>
+      <div class="skill-track"><div class="skill-fill" id="py-bar" style="width:0%;background:var(--py)"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-top">
+        <span class="skill-name">SQL</span>
+        <span class="skill-pct" id="sql-pct" style="color:var(--sql)">0%</span>
+      </div>
+      <div class="skill-track"><div class="skill-fill" id="sql-bar" style="width:0%;background:var(--sql)"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-top">
+        <span class="skill-name">Analysis & Stats</span>
+        <span class="skill-pct" id="ana-pct" style="color:var(--ana)">0%</span>
+      </div>
+      <div class="skill-track"><div class="skill-fill" id="ana-bar" style="width:0%;background:var(--ana)"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-top">
+        <span class="skill-name">Visualisation</span>
+        <span class="skill-pct" id="viz-pct" style="color:var(--viz)">0%</span>
+      </div>
+      <div class="skill-track"><div class="skill-fill" id="viz-bar" style="width:0%;background:var(--viz)"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-top">
+        <span class="skill-name">Job Ready</span>
+        <span class="skill-pct" id="job-pct" style="color:var(--job)">0%</span>
+      </div>
+      <div class="skill-track"><div class="skill-fill" id="job-bar" style="width:0%;background:var(--job)"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--py)"></div>Python</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--sql)"></div>SQL</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--ana)"></div>Analysis & Stats</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--viz)"></div>Visualisation & Tools</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--job)"></div>Projects & Job Prep</div>
+</div>
+
+<!-- PHASES -->
+<div class="phases" id="phasesRoot"></div>
+
+<!-- DETAIL PANEL -->
+<div class="detail-wrap">
+  <div class="detail-panel" id="detailPanel">
+    <div class="panel-header">
+      <div class="panel-title-group">
+        <span class="panel-day-badge" id="pBadge">Day 1</span>
+        <div class="panel-title" id="pTitle"></div>
+        <div class="panel-sub" id="pSub"></div>
+      </div>
+    </div>
+    <div class="topics-grid" id="pTopics"></div>
+    <div class="panel-footer">
+      <div class="footer-hours">
+        <span class="footer-hours-label">Daily hours</span>
+        <div class="hours-track"><div class="hours-fill" id="pBar" style="width:80%"></div></div>
+        <span class="hours-val" id="pHours">7.5h</span>
+      </div>
+      <div class="tip-box" id="pTip" style="border-color:var(--py)"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Previous Day</button>
+      <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next Day →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const C = {
+  py:  { color: '#00d9a3', dim: 'rgba(0,217,163,0.1)'  },
+  sql: { color: '#4a9eff', dim: 'rgba(74,158,255,0.1)' },
+  ana: { color: '#a78bfa', dim: 'rgba(167,139,250,0.1)'},
+  viz: { color: '#f59e0b', dim: 'rgba(245,158,11,0.1)' },
+  job: { color: '#f97316', dim: 'rgba(249,115,22,0.1)' },
+};
+
+const phases = [
+  { label:'Phase 1 — Python Foundations', key:'py', days:[1,2,3,4,5] },
+  { label:'Phase 2 — SQL Mastery',         key:'sql',days:[6,7,8,9,10] },
+  { label:'Phase 3 — Pandas, NumPy & EDA', key:'ana',days:[11,12,13,14,15] },
+  { label:'Phase 4 — Visualisation & Stats',key:'viz',days:[16,17,18,19,20] },
+  { label:'Phase 5 — Projects & Job Prep', key:'job',days:[21,22,23,24,25] },
+];
+
+const days = {
+1:{label:'Python Setup & Basics',key:'py',title:'Python Environment & Core Syntax',sub:'Variables, data types, operators, control flow, loops',
+topics:[
+{h:'Morning (3h) — Environment Setup',items:['Install Python 3.12 + VS Code / Jupyter Notebook','pip, virtual environments (venv, pip install)','Variables & data types: int, float, str, bool, None','Type conversion & casting: int(), str(), float()']},
+{h:'Afternoon (2.5h) — Operators & Control Flow',items:['Arithmetic, comparison, logical operators','if / elif / else conditional blocks','for loops, while loops, break & continue','range(), enumerate(), zip() — the holy trio']},
+{h:'Evening (2h) — Practice Sprint',items:['Write 10 small programs from scratch','FizzBuzz, number patterns, temperature converter','Simple calculator with all 4 operations','Star pattern printing with nested loops']},
+{h:'Resources',items:['W3Schools Python (free, bookmark it)','CS50P – Harvard Python (free, YouTube)','HackerRank: 5 Easy Python problems today']},
+],hours:'7.5h',tip:'<strong>Goal tonight:</strong> Understand how Python thinks. Print every intermediate result — don\'t just read, actually run every line of code.'},
+
+2:{label:'Functions & Data Structures',key:'py',title:'Functions, Lists, Tuples & Dictionaries',sub:'Core Python structures every analyst uses daily',
+topics:[
+{h:'Morning (3h) — Functions',items:['def, return, parameters, default arguments','*args and **kwargs basics (light touch)','Lambda functions: lambda x: x*2','Built-ins: len, sum, min, max, sorted, zip, map, filter']},
+{h:'Afternoon (2h) — Lists & Tuples',items:['List methods: append, extend, insert, remove, pop','List slicing: [start:stop:step] — master this','List comprehensions: [x*2 for x in list if x>0]','Tuples: immutability, packing & unpacking']},
+{h:'Evening (2.5h) — Dicts & Sets',items:['dict: keys(), values(), items(), get(), update()','Nested dictionaries & looping through them','Sets: union, intersection, difference, symmetric_diff','Practice: word frequency counter, inventory tracker']},
+{h:'Resources',items:['Python Official Docs — Data Structures','Real Python: List Comprehensions guide','LeetCode Easy: Two Sum, Contains Duplicate']},
+],hours:'7.5h',tip:'<strong>Key insight:</strong> Lists and dicts are the backbone of pandas DataFrames. Master slicing and comprehensions today — they save hours later.'},
+
+3:{label:'File Handling & NumPy Intro',key:'py',title:'File I/O, Error Handling & Intro to NumPy',sub:'Reading CSVs, handling exceptions, numpy arrays',
+topics:[
+{h:'Morning (2.5h) — File I/O',items:['open(), read(), write(), append with "with" statement','Reading / writing CSV with csv module','Reading JSON files (json.load, json.dumps)','os and os.path for file navigation & existence checks']},
+{h:'Afternoon (2.5h) — Error Handling',items:['try / except / else / finally / raise','Common exceptions: ValueError, KeyError, TypeError, FileNotFoundError','Writing custom exception classes (basic)','Logging basics: move from print() to logging module']},
+{h:'Evening (2.5h) — NumPy Intro',items:['np.array, shape, dtype, ndim, size','Array creation: zeros, ones, arange, linspace, eye','Array operations: vectorised math (no loops needed)','Indexing, slicing, boolean masking on arrays']},
+{h:'Resources',items:['NumPy Quickstart tutorial (numpy.org — official)','Kaggle: Intro to Python free micro-course','Practice: read a CSV, compute column sums with NumPy']},
+],hours:'7.5h',tip:'<strong>Analyst habit:</strong> Always wrap file reads in try/except — real data files break silently in production. Build this reflex now.'},
+
+4:{label:'NumPy Deep Dive',key:'py',title:'NumPy — The Engine Under Pandas',sub:'Array math, statistics, reshaping, broadcasting',
+topics:[
+{h:'Morning (3h) — NumPy Stats & Math',items:['np.mean, median, std, var, sum, cumsum, cumprod','np.percentile, np.histogram (building blocks of EDA)','np.random: rand, randn, randint, choice, seed','Matrix: dot product, transpose, inverse (np.linalg)']},
+{h:'Afternoon (2h) — Reshaping & Stacking',items:['reshape(), flatten(), ravel() — know the difference','vstack, hstack, concatenate, split','np.where() for conditional logic (like IF in Excel)','np.unique, np.sort, np.argsort, np.argmax']},
+{h:'Evening (2.5h) — Mini Project',items:['Load a CSV with np.genfromtxt or np.loadtxt','Compute all descriptive statistics manually','Simulate 10,000 coin flips, plot frequency histogram','Solve 5 HackerRank NumPy challenges']},
+{h:'Resources',items:['100 NumPy Exercises (GitHub — highly recommended)','NumPy official visual cheatsheet PDF','Kaggle datasets: start with Titanic CSV']},
+],hours:'7.5h',tip:'<strong>Tomorrow is pandas</strong> — NumPy is its foundation. Every operation you do today will feel familiar inside a DataFrame.'},
+
+5:{label:'Python Revision & Regex',key:'py',title:'Python Recap + String Ops + OOP Basics',sub:'Solidify Python before shifting to SQL',
+topics:[
+{h:'Morning (2h) — String Mastery',items:['strip, split, join, replace, find, startswith, endswith','f-strings (f"Hello {name}") and .format()','String slicing — same as list slicing','re module: findall, search, match, sub, compile']},
+{h:'Afternoon (2.5h) — OOP Basics',items:['Class, object, __init__, self (constructor pattern)','Instance variables vs class variables','Methods: instance, class (@classmethod), static (@staticmethod)','Inheritance: create a DataSet subclass from a base class']},
+{h:'Evening (3h) — Revision Sprint',items:['Redo 20 problems from Days 1–4 without notes','HackerRank Python Medium: 5 problems','Timed: max 20 minutes per problem','Write a cheatsheet of every method you keep forgetting']},
+{h:'Resources',items:['Python Cheatsheet (pythoncheatsheet.org)','RegexOne interactive tutorial (free, 25 lessons)','LeetCode Easy-Medium: 10 Python problems today']},
+],hours:'7.5h',tip:'<strong>Checkpoint:</strong> You should now write Python without googling syntax. If not, revisit Days 1–2 this evening before starting SQL.'},
+
+6:{label:'SQL Fundamentals',key:'sql',title:'SQL Setup + SELECT, WHERE, GROUP BY',sub:'PostgreSQL install, basic querying, aggregations',
+topics:[
+{h:'Morning (2.5h) — Setup & Basics',items:['Install PostgreSQL + pgAdmin 4 / DBeaver (free)','CREATE DATABASE, CREATE TABLE, INSERT INTO','SELECT col, FROM table, WHERE conditions','Comparison: =, !=, >, <, >=, <=, BETWEEN x AND y, IN (list)']},
+{h:'Afternoon (2.5h) — Filtering & Sorting',items:['AND, OR, NOT combining conditions in WHERE','IS NULL, IS NOT NULL — critical for real data','ORDER BY col ASC / DESC, multiple column sort','LIMIT N, OFFSET N (pagination and sampling)']},
+{h:'Evening (2.5h) — Aggregations',items:['COUNT(*), COUNT(col), COUNT(DISTINCT col)','SUM(), AVG(), MIN(), MAX() with GROUP BY','HAVING clause — filtering after aggregation','Difference between WHERE and HAVING (most-tested!)']},
+{h:'Resources',items:['SQLBolt interactive lessons 1-13 (free, start here)','Mode Analytics SQL Tutorial Part 1','W3Schools SQL (quick reference)','Load Northwind or Chinook sample database']},
+],hours:'7.5h',tip:'<strong>Think in sets, not loops.</strong> SQL operates on entire tables at once — not row by row like Python. This mindset shift is everything in interviews.'},
+
+7:{label:'SQL JOINs Mastery',key:'sql',title:'JOINs — The Most Tested SQL Topic',sub:'INNER, LEFT, RIGHT, FULL, SELF, CROSS joins',
+topics:[
+{h:'Morning (3h) — All JOIN Types',items:['INNER JOIN: only rows matching on both sides','LEFT JOIN: all left rows + matching right (NULL for no match)','RIGHT JOIN: mirror of LEFT (less common, know it anyway)','FULL OUTER JOIN: all rows from both sides']},
+{h:'Afternoon (2h) — Advanced JOINs',items:['SELF JOIN: employees table → find each employee\'s manager','CROSS JOIN: cartesian product (every row × every row)','JOINing on multiple conditions (AND inside ON)','3-table JOINs: orders + customers + products in one query']},
+{h:'Evening (2.5h) — Practice Sprint',items:['Solve 15 JOIN problems on LeetCode SQL 50','HackerRank SQL: all Medium JOIN problems','Draw the Venn diagram for each JOIN type by hand','Write 5 real business queries on Northwind database']},
+{h:'Resources',items:['Visual JOIN explainer: joins.spathon.com','LeetCode SQL 50 — do the JOIN section first','StrataScratch SQL problems (free tier — real company Qs)']},
+],hours:'7.5h',tip:'<strong>Interview truth:</strong> 70% of SQL interview questions involve JOINs. Do not move on until LEFT JOIN feels completely automatic.'},
+
+8:{label:'Window Functions & CTEs',key:'sql',title:'Window Functions, CTEs & Subqueries',sub:'The advanced SQL that gets freshers hired',
+topics:[
+{h:'Morning (3h) — Window Functions',items:['ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)','RANK() vs DENSE_RANK() — know the difference','LAG(col, n) and LEAD(col, n) — compare prev/next rows','SUM() OVER, AVG() OVER for running/cumulative totals']},
+{h:'Afternoon (2h) — CTEs & Subqueries',items:['WITH cte_name AS (SELECT ...) SELECT * FROM cte_name','Chaining 2-3 CTEs for complex multi-step logic','Correlated vs non-correlated subqueries','EXISTS, NOT EXISTS — more efficient than IN on large tables']},
+{h:'Evening (2.5h) — Practice',items:['Top N records per group using ROW_NUMBER()','Month-over-month revenue change using LAG()','Deduplicate a table using ROW_NUMBER() = 1','Solve 10 LeetCode Hard / Medium window function problems']},
+{h:'Resources',items:['Mode SQL Window Functions free tutorial (best resource)','LeetCode SQL 50 — Hard section','StrataScratch: Netflix and Google SQL problems']},
+],hours:'7.5h',tip:'<strong>Career booster:</strong> Freshers who know window functions stand out immediately. Interviewers love asking ROW_NUMBER for deduplication — practise this pattern until it\'s instant.'},
+
+9:{label:'Analytical SQL Patterns',key:'sql',title:'Real-World SQL Patterns Used in DA Jobs',sub:'Date functions, CASE, string ops, cohort & funnel',
+topics:[
+{h:'Morning (2.5h) — Date & Time',items:['DATE_TRUNC(\'month\', col), DATE_PART(\'year\', col)','DATEDIFF, DATEADD, NOW(), CURRENT_DATE, AGE()','CAST(col AS DATE), TO_DATE(str, \'YYYY-MM-DD\')','Week-over-week and month-over-month date queries']},
+{h:'Afternoon (2.5h) — String & CASE',items:['UPPER, LOWER, TRIM, LTRIM, RTRIM, SUBSTRING, CONCAT','LIKE \'%keyword%\', ILIKE (case-insensitive), wildcards','CASE WHEN status=\'active\' THEN 1 ELSE 0 END','Conditional aggregation: SUM(CASE WHEN ... END)']},
+{h:'Evening (2.5h) — Analytical Patterns',items:['Cohort analysis: group users by signup month, track retention','Funnel analysis: SUM(CASE WHEN step>=N THEN 1 END)','Customer segmentation: CASE with multiple value tiers','Pivot simulation using conditional aggregates (no PIVOT keyword)']},
+{h:'Resources',items:['Mode Analytics Intermediate SQL (free — do all lessons)','SQL for Data Analysis book — O\'Reilly (check library)','Practice: download e-commerce CSV, load into Postgres, query it']},
+],hours:'7.5h',tip:'<strong>These patterns appear in every DA interview.</strong> Cohort and funnel queries are also common take-home tasks — companies give these as screening assignments.'},
+
+10:{label:'SQL Revision & Interview Prep',key:'sql',title:'SQL Mock Interview + Optimisation Basics',sub:'Timed problems, query plans, indexing concepts',
+topics:[
+{h:'Morning (3h) — Timed Mock Test',items:['30 LeetCode SQL problems: Easy + Medium mix','Set 20-minute timer per problem strictly','Zero hints — simulate the real interview environment','After each wrong answer: understand WHY, not just the fix']},
+{h:'Afternoon (2h) — Query Optimisation',items:['EXPLAIN / EXPLAIN ANALYZE to read query plans','B-tree indexes: what they are and when SQL uses them','SELECT specific columns vs SELECT * (performance & clarity)','Avoid applying functions to indexed columns inside WHERE']},
+{h:'Evening (2.5h) — Business SQL Challenge',items:['Download an e-commerce dataset from Kaggle','Write 10 business questions yourself (revenue, growth, rank)','Answer each question with a SQL query','Translate each result into a 1-sentence business insight']},
+{h:'Resources',items:['DataLemur SQL interview questions (company-tagged)','StrataScratch: pick your target company questions','PostgreSQL EXPLAIN documentation (official)']},
+],hours:'7.5h',tip:'<strong>After today:</strong> You should solve any LeetCode Easy SQL under 10 minutes and Medium under 25. That is the industry interview bar for freshers.'},
+
+11:{label:'Pandas Fundamentals',key:'ana',title:'Pandas — Reading, Exploring & Cleaning Data',sub:'Series, DataFrame, dtypes, selection, missing values',
+topics:[
+{h:'Morning (3h) — Core Pandas',items:['Series vs DataFrame: structure, index, values','pd.read_csv, read_excel, read_json, read_sql','head(), tail(), info(), describe(), shape','dtypes, columns, index, memory_usage()']},
+{h:'Afternoon (2h) — Selection & Filtering',items:['iloc[] (position-based) vs loc[] (label-based) — crucial difference','Boolean masking: df[df[\'age\'] > 25]','isin(), between(), str.contains() for filtering','The .copy() habit — always use it to avoid SettingWithCopyWarning']},
+{h:'Evening (2.5h) — Missing Data',items:['isnull().sum(), notnull(), isna() — count missing per column','dropna(axis, thresh, subset) strategies','fillna with mean, median, mode, forward-fill (ffill), back-fill (bfill)','Visualising missingness with missingno library (pip install missingno)']},
+{h:'Resources',items:['Pandas official 10-minute guide (start here)','Kaggle: Pandas free micro-course (7 lessons)','Dataset: Titanic CSV, Melbourne Housing, or Superstore']},
+],hours:'7.5h',tip:'<strong>Most-used function:</strong> .groupby() is the pandas equivalent of SQL GROUP BY. You will use it in every single project — make it second nature.'},
+
+12:{label:'Pandas GroupBy & Merging',key:'ana',title:'GroupBy, Merge, Pivot Tables, Apply()',sub:'Core data transformation toolkit every DA needs',
+topics:[
+{h:'Morning (3h) — GroupBy Mastery',items:['groupby(\'col\').agg({\'col2\': \'sum\', \'col3\': \'mean\'})','Multiple aggregations simultaneously on different columns','groupby().transform() — add aggregate result back to original rows','Named aggregations: .agg(total_sales=(\'price\', \'sum\'))']},
+{h:'Afternoon (2h) — Merging & Joining',items:['pd.merge(df1, df2, on=\'key\', how=\'left/inner/outer\')','Merging on multiple keys: on=[\'col1\',\'col2\']','merge with suffixes= for overlapping column names','pd.concat([df1, df2]) — row-wise stacking of DataFrames']},
+{h:'Evening (2.5h) — Pivot & Apply',items:['pivot_table(values, index, columns, aggfunc, margins)','pd.crosstab() for frequency / contingency tables','apply() with a custom function on rows or columns','lambda inside apply: df.apply(lambda x: x[\'a\']/x[\'b\'], axis=1)']},
+{h:'Resources',items:['Real Python: GroupBy tutorial (very thorough)','Pandas cheatsheet PDF — DataCamp (free download)','Practice: group Titanic data 10 different ways — survival by class, sex, age']},
+],hours:'7.5h',tip:'<strong>Employer test:</strong> "Here is a messy dataset — clean it and summarise sales by region and month." That is 80% of an entry-level DA job. Practise this today.'},
+
+13:{label:'EDA — Exploratory Analysis',key:'ana',title:'Full EDA Workflow on a Real Dataset',sub:'Distributions, outliers, correlations, business patterns',
+topics:[
+{h:'Morning (3h) — EDA Framework',items:['5-step EDA: understand → clean → explore → engineer → report','Univariate: histograms (plt.hist), value_counts(), describe()','Bivariate: scatter, boxplot, heatmap (df.corr())','Outlier detection: IQR method and Z-score method']},
+{h:'Afternoon (2h) — Correlation & Patterns',items:['df.corr() — Pearson correlation matrix','Identifying strong correlations (>0.7) and multicollinearity','Time patterns: resample(\'M\').sum(), rolling(7).mean()','Category breakdowns: groupby + bar chart for each category']},
+{h:'Evening (2.5h) — Full EDA Project',items:['Pick Kaggle dataset: Airbnb, Online Retail, or HR dataset','Complete end-to-end Jupyter notebook EDA','Document every finding with a markdown cell above each chart','Export cleaned CSV + share notebook on GitHub today']},
+{h:'Resources',items:['Towards Data Science: Complete EDA guide','Kaggle: browse top-rated EDA notebooks for inspiration','ydata-profiling: automated EDA report in 3 lines of code']},
+],hours:'7.5h',tip:'<strong>Story > numbers:</strong> EDA isn\'t just computing statistics — it\'s finding the story inside the data. Write a 3-sentence business insight for every chart you create.'},
+
+14:{label:'Data Cleaning Deep Dive',key:'ana',title:'Production-Grade Data Cleaning Techniques',sub:'Duplicates, dtype fixing, encoding, feature engineering',
+topics:[
+{h:'Morning (2.5h) — Cleaning Pipeline',items:['duplicated().sum() and drop_duplicates(subset, keep)','Fixing mixed dtypes: pd.to_datetime(), pd.to_numeric(errors=\'coerce\')','String cleaning: .str.strip(), .str.lower(), .str.replace()','Standardising categories: mapping typos and inconsistent labels']},
+{h:'Afternoon (2.5h) — Feature Engineering',items:['Derived columns: revenue = df[\'qty\'] * df[\'price\']','Binning: pd.cut(col, bins, labels) and pd.qcut for quantile bins','One-hot encoding: pd.get_dummies(df, columns=[\'category\'])','Label encoding with .map({\'A\':0,\'B\':1}) or sklearn LabelEncoder']},
+{h:'Evening (2.5h) — Full Cleaning Project',items:['Download a messy real-world dataset (Kaggle "dirty data")','Write a reusable step-by-step cleaning script with functions','Before / after comparison: shape, dtypes, null counts, uniques','Comment every decision: WHY you dropped / imputed / encoded']},
+{h:'Resources',items:['Kaggle: Intermediate ML course — cleaning section','DataCamp: Data Cleaning in Python (free preview)','Search Kaggle for "dirty dataset" or "data cleaning challenge"']},
+],hours:'7.5h',tip:'<strong>80/20 rule:</strong> Real DA jobs are 80% cleaning and 20% analysis. Being fast and thorough at data cleaning is your single biggest competitive advantage as a fresher.'},
+
+15:{label:'Statistics for Data Analysis',key:'ana',title:'Statistics Every Data Analyst Must Know',sub:'Descriptive stats, distributions, hypothesis testing, A/B',
+topics:[
+{h:'Morning (3h) — Descriptive Statistics',items:['Mean, median, mode — when to use each and why they differ','Variance, standard deviation, coefficient of variation (CV)','Skewness and kurtosis — shape of distributions','Percentiles, quartiles, IQR — the foundation of boxplots']},
+{h:'Afternoon (2h) — Probability & Distributions',items:['Normal distribution: 68–95–99.7 rule (memorise this!)','Central Limit Theorem — why random sampling works','Binomial and Poisson distributions (conceptual understanding)','scipy.stats for computing PDF, CDF, quantiles in Python']},
+{h:'Evening (2.5h) — Hypothesis Testing',items:['Null vs alternative hypothesis — framing the question','p-value interpretation: what < 0.05 actually means','t-test: one-sample, two-sample (independent), paired samples','Chi-square test for independence between two categorical variables','A/B testing: design, sample size, interpret results']},
+{h:'Resources',items:['StatQuest with Josh Starmer — YouTube (best stats channel ever)','Khan Academy Statistics (free, covers everything)','Think Stats — Allen Downey (free PDF at greenteapress.com)']},
+],hours:'7.5h',tip:'<strong>Interviewers love asking:</strong> "What is a p-value?" and "How would you design an A/B test?" Prepare a clear 2-minute verbal answer for each of these right now.'},
+
+16:{label:'Matplotlib & Seaborn',key:'viz',title:'Data Visualisation — Matplotlib & Seaborn',sub:'Charts, subplots, styling, storytelling with visuals',
+topics:[
+{h:'Morning (3h) — Matplotlib Foundation',items:['fig, ax = plt.subplots(nrows, ncols) — the OOP interface','Line, bar (vertical + horizontal), scatter, histogram, pie','Multiple subplots: gridspec, tight_layout(), suptitle()','Labels, titles, legends, annotations, arrows, text boxes','savefig(path, dpi=150, bbox_inches=\'tight\') for clean exports']},
+{h:'Afternoon (2h) — Seaborn',items:['sns.histplot (kde=True), boxplot, violinplot, stripplot','sns.scatterplot and regplot (adds regression line automatically)','sns.heatmap with corr(), annot=True, fmt=\'.2f\', cmap','sns.pairplot for quick multivariate EDA in one line','sns.FacetGrid for small multiples / panel charts by category']},
+{h:'Evening (2.5h) — Chart Project',items:['Create 8 different charts from your Day 13 EDA notebook','Apply a consistent 5-colour palette across all charts','Add informative titles: "Region X drives 42% of total revenue"','Export all as PNG (300 dpi) — these go in your GitHub portfolio']},
+{h:'Resources',items:['Matplotlib official gallery (copy-paste examples)','Seaborn gallery at seaborn.pydata.org','Data Viz catalogue: datavizproject.com (which chart for what data)']},
+],hours:'7.5h',tip:'<strong>DA interview reality:</strong> You will be asked to "visualise and explain this data". Practise the combo: chart title → 1-sentence insight → business recommendation.'},
+
+17:{label:'Plotly & Tableau Intro',key:'viz',title:'Interactive Charts with Plotly + Tableau Public',sub:'Dashboards, interactive storytelling, portfolio piece',
+topics:[
+{h:'Morning (2.5h) — Plotly Express',items:['px.bar, px.line, px.scatter, px.histogram, px.box','px.pie, px.sunburst for hierarchical data','color, size, facet_col, animation_frame for extra dimensions','Hover templates: customising what shows on mouse-over']},
+{h:'Afternoon (2.5h) — Plotly Graph Objects',items:['go.Figure() + go.Bar / go.Scatter / go.Heatmap traces','Adding multiple traces to one figure (overlay mode)','update_layout: font, theme (\'plotly_dark\'), axis labels, margins','make_subplots(rows, cols) for multi-panel Plotly figures']},
+{h:'Evening (2.5h) — Tableau Public',items:['Install Tableau Public (completely free — google it)','Connect a CSV, create bar, line, scatter, map chart types','Build a dashboard: 4 chart tiles + 2 KPI number boxes','Publish to Tableau Public and copy the shareable link (portfolio!)']},
+{h:'Resources',items:['Plotly Express documentation + gallery (start here)','Tableau Public: Training Videos page (free official tutorials)','Andy Kriebel\'s Tableau tutorials on YouTube']},
+],hours:'7.5h',tip:'<strong>Tableau on your resume</strong> instantly signals you can present data to non-technical stakeholders — that\'s a key differentiator for DA roles. Publish today, add the link to LinkedIn tomorrow.'},
+
+18:{label:'Excel & Google Sheets',key:'viz',title:'Excel / Sheets — Still the Most-Used DA Tool',sub:'VLOOKUP, pivot tables, dashboards, power formulas',
+topics:[
+{h:'Morning (2.5h) — Power Formulas',items:['VLOOKUP(key, table_array, col_index, 0) — the classic','XLOOKUP(key, lookup_range, return_range) — modern replacement','INDEX(range, MATCH(key, col, 0)) — flexible & fast','SUMIF, COUNTIF, AVERAGEIF with criteria ranges']},
+{h:'Afternoon (2h) — Pivot Tables',items:['Insert → Pivot Table → choose rows, columns, values, filters','Calculated fields inside a pivot table (custom metrics)','Value Field Settings: sum, count, average, % of total','Slicers for interactive category filtering without formulas']},
+{h:'Evening (3h) — Dashboard Project',items:['Download a sales dataset (Superstore CSV from Kaggle)','Build an Excel dashboard: 3 charts + 4 KPI cards + 2 slicers','Use conditional formatting for traffic-light status indicators','Screenshot or screen-record the dashboard — add to portfolio']},
+{h:'Resources',items:['ExcelJet: formula reference + examples (free, excellent)','Chandoo.org: Excel dashboard tutorials','Leila Gharani YouTube: best Excel content for analysts']},
+],hours:'7.5h',tip:'<strong>Job reality:</strong> 60% of DA job descriptions list Excel as required. Most freshers skip it — don\'t. Being strong in Excel gives you an immediate edge in screening calls.'},
+
+19:{label:'Statistics Applied + Business Metrics',key:'viz',title:'A/B Testing, KPIs & Business Metric Frameworks',sub:'Experiment design, metric interpretation, case studies',
+topics:[
+{h:'Morning (2.5h) — Business Metrics',items:['DAU, WAU, MAU — engagement metrics and how they relate','Retention rate, churn rate, Day-1/Day-7/Day-30 retention','Conversion rate, funnel drop-off analysis step by step','LTV, CAC, payback period — SaaS / fintech fundamentals']},
+{h:'Afternoon (2.5h) — A/B Testing in Python',items:['Experiment design: define hypothesis, control vs treatment','Sample size calculation with statsmodels.stats.power','Running t-test and chi-square test on experimental results','Statistical significance vs practical significance — the difference matters']},
+{h:'Evening (2.5h) — Case Study Practice',items:['Case: "Conversion rate dropped 15% last week — investigate"','MECE framework: segment by device, geo, source, cohort, time','Root cause analysis: correlation vs causation thinking','Write up findings as a 3-slide deck: problem, analysis, recommendation']},
+{h:'Resources',items:['Evan Miller A/B Test Sample Size Calculator (free, bookmark)','Google\'s A/B Testing guide (Google Analytics blog)','Towards Data Science: "What is a good retention rate?"']},
+],hours:'7.5h',tip:'<strong>Prepare this answer cold:</strong> "How would you investigate a sudden metric drop?" — companies ask this in literally every DA interview, from startups to MNCs.'},
+
+20:{label:'Automation & Reporting',key:'viz',title:'Automation, Reporting & Jupyter Best Practices',sub:'Reproducible notebooks, PDF exports, data pipelines',
+topics:[
+{h:'Morning (2.5h) — Report Automation',items:['Jupyter: restart-and-run-all before every commit (no hidden state)','nbconvert to HTML and PDF: jupyter nbconvert --to pdf','pandas ExcelWriter for formatted, multi-sheet Excel reports','openpyxl: set column widths, cell colours, bold headers in Python']},
+{h:'Afternoon (2h) — Data Pipeline Basics',items:['ETL concept: Extract → Transform → Load (the DA mental model)','Reading from multiple CSVs, cleaning, and merging in a pipeline','Writing cleaned output files: CSV, Excel, Parquet basics','Scheduling Python scripts: Windows Task Scheduler or cron (Linux)']},
+{h:'Evening (3h) — Portfolio Checkpoint',items:['EDA project: clean notebook, 10 charts, 5 written insights','SQL: 10 business queries documented in a .sql file with comments','Excel dashboard: screenshot uploaded to LinkedIn post TODAY','All three pushed to separate GitHub repos with proper READMEs']},
+{h:'Resources',items:['Jupyter tips: Towards Data Science "Jupyter tricks" article','papermill GitHub for parameterised notebook automation','GitHub Pages: free hosting for your portfolio notebooks']},
+],hours:'7.5h',tip:'<strong>End of Week 4 target:</strong> GitHub must show at least 2 pinned project repos with clean READMEs and screenshots. Recruiters DO look at GitHub — it is your silent resume.'},
+
+21:{label:'Capstone Project 1',key:'job',title:'End-to-End Project: Sales Analytics Dashboard',sub:'SQL → Python EDA → Tableau dashboard → GitHub + LinkedIn',
+topics:[
+{h:'Project Scope & SQL Deliverables',items:['Dataset: Superstore or Online Retail from Kaggle','Load into PostgreSQL, write 10 analytical SQL queries','Monthly revenue trend using window function (LAG for MoM)','Top 10 products by profit margin, bottom 10 by return rate','Customer segmentation by purchase frequency + revenue tier']},
+{h:'Python EDA Deliverables',items:['Full EDA notebook: clean → explore → visualise','Correlation heatmap of all numeric features','Sales distribution by region (boxplot + strip plot)','Time series: daily sales with 7-day and 30-day rolling average','Outlier detection, treatment, and documentation']},
+{h:'Visualisation Deliverables',items:['Tableau dashboard: Revenue, Profit, Orders, AOV KPI tiles','Category and regional breakdown bar charts','Monthly trend line with annotations for key events','Publish to Tableau Public — copy link for LinkedIn']},
+{h:'Presentation & Portfolio',items:['3-slide findings deck: problem, analysis, recommendations','Executive summary: top 3 actionable business insights','GitHub repo: README with project goal, tools, key findings, screenshots','Post on LinkedIn: "Here\'s what I found in 50K rows of sales data"']},
+],hours:'8h build',tip:'<strong>This is your interview showpiece.</strong> When asked "tell me about a project", this is your answer. Document your thought process — interviewers care about HOW you think.'},
+
+22:{label:'Capstone Project 2',key:'job',title:'End-to-End Project: HR Attrition / Customer Churn',sub:'Different domain — shows analytical breadth to recruiters',
+topics:[
+{h:'Project Scope & Hypothesis',items:['Dataset: IBM HR Attrition (Kaggle) or Telco Customer Churn','Define hypothesis: "What factors most predict employee attrition?"','Planned analyses: univariate, bivariate, segmentation, stats test','Stretch goal: logistic regression model (sklearn) for basic prediction']},
+{h:'Analysis Deliverables',items:['Correlation analysis: numeric features vs attrition (point-biserial)','GroupBy: attrition rate by dept, salary band, years at company, role','Chi-square test: gender vs attrition, education vs attrition','Feature importance ranking: which variables matter most?']},
+{h:'Storytelling & Visualisation',items:['Dashboard in Tableau or Power BI Desktop (free)','5 business recommendations based on analysis findings','1-page PDF summary report using nbconvert','Write like a consultant: "Company should prioritise X because Y (Z% impact)"']},
+{h:'Interview Prep Parallel',items:['Document your hypothesis at the top of the notebook','Explain every chart in markdown: what you see and why it matters','Prepare answer: "What would you do differently given more time?"','2-minute verbal explanation practice for interview context']},
+],hours:'8h build',tip:'<strong>Two projects = two stories.</strong> One numbers-heavy (sales analytics), one insight-heavy (HR/churn). This combination covers the full breadth of DA work interviewers want to see.'},
+
+23:{label:'Resume & LinkedIn',key:'job',title:'ATS Resume, LinkedIn Profile & Portfolio Polish',sub:'Keyword optimisation, GitHub README, job board setup',
+topics:[
+{h:'Morning (3h) — Resume',items:['1-page clean format — no tables, text boxes, or columns (ATS breaks)','Headline: "Data Analyst | Python | SQL | Tableau | Power BI"','Projects: [Name] | Tools used | One-line outcome (quantified: 50K rows, 15% insight)','Skills section: Python, pandas, NumPy, SQL, Tableau, Excel, Power BI, Statistics','Education: CGPA if > 7.5, highlight any data-related coursework or internships']},
+{h:'Afternoon (2h) — LinkedIn',items:['Headline: "Aspiring Data Analyst | Python · SQL · Tableau | 2025 Fresher"','About: 3 paragraphs — who you are, what you\'ve built, what you\'re seeking','Add both projects with Tableau Public and GitHub links','Post a carousel: "5 things I learned analysing 50K rows of sales data"']},
+{h:'Evening (2.5h) — GitHub & Applications',items:['Create a pinned portfolio repo: "data-analyst-portfolio" with master README','Add screenshots + business insight summaries to every project README','Enable GitHub Pages on portfolio repo (free hosting in 5 minutes)','Apply to 20 jobs today: Naukri, LinkedIn Jobs, Indeed India, Instahyre']},
+{h:'Job Board & Networking',items:['Set up job alerts: "Data Analyst Chennai" on Naukri and LinkedIn','Connect with 30 DAs in Chennai — personalised connection notes','Ask 2 friends or professors for a LinkedIn recommendation','Target: fresher-friendly companies first (startups, IT services, analytics firms)']},
+],hours:'7.5h application',tip:'<strong>Quantify every bullet point.</strong> "Analysed 50,000-row sales dataset" beats "worked on data" every single time. Every resume bullet needs: a tool, an action, and a number.'},
+
+24:{label:'Technical Interview Prep',key:'job',title:'Technical Interview Preparation Sprint',sub:'SQL rounds, Python coding, case studies, HR answers',
+topics:[
+{h:'Morning (3h) — SQL Interview',items:['Top 50 SQL questions: DataLemur (company-tagged, free)','Practice: deduplicate a table with ROW_NUMBER() = 1','Practice: second highest salary (multiple approaches)','Practice: cumulative revenue sum using SUM() OVER','Practice: customers with zero orders (LEFT JOIN + WHERE NULL)']},
+{h:'Afternoon (2h) — Python Interview',items:['pandas: find top 3 products per category with groupby + head','Clean a messy dataset: nulls, dtypes, duplicates in one function','Write an outlier detection function using IQR method','Explain aloud: difference between merge vs join vs concat']},
+{h:'Evening (2.5h) — Case Study Practice',items:['Case 1: "Revenue is down 20% this month — how do you investigate?"','Case 2: "We want to reduce churn — design the analysis"','Case 3: "Which customer segment should we target for upsell?"','Use MECE framework + 2-minute structured answer format','Record yourself on phone — review posture, clarity, confidence']},
+{h:'HR Questions to Script',items:['"Tell me about yourself" — 2-minute structured script (rehearse it)','Why data analytics? What sparked your interest?','Describe a challenging problem you solved with data','Where do you see yourself in 2 years? (show ambition + growth mindset)']},
+],hours:'7.5h prep',tip:'<strong>Say it out loud.</strong> Data analyst interviews test communication, not just coding. You must explain your thinking step by step. Record and replay yourself — most candidates skip this and it shows.'},
+
+25:{label:'Mock Interview Day',key:'job',title:'Full Mock Interview Day + Mass Application Push',sub:'Simulate real interviews, apply to 30+ roles, follow up',
+topics:[
+{h:'Morning (2.5h) — Mock Interviews',items:['SQL mock: 3 timed problems, 20 minutes each — no googling','Python mock: 1 unseen EDA task on a dataset you\'ve never seen','Case study mock: 1 business scenario with verbal walkthrough','Self-review checklist: speed, accuracy, communication clarity, confidence']},
+{h:'Afternoon (2h) — Application Blitz',items:['Apply to 30 jobs today: Naukri, LinkedIn, AngelList, Instahyre, Indeed','Mix: startups (fast hiring), IT services (volume), MNCs (brand + growth)','Send 10 personalised LinkedIn DMs to hiring managers and DA leads','Reach out to 5 college seniors already working in data roles — ask for referrals']},
+{h:'Evening (3h) — Final Polish',items:['Fix any GitHub README gaps — add screenshots to all repos','Update LinkedIn: add both projects, Tableau link, all skills listed','Request 1 LinkedIn recommendation from a professor or peer project partner','Enrol in Google Data Analytics Certificate on Coursera (adds credibility to resume)']},
+{h:'Beyond Day 25 — The Daily Habit',items:['Apply to 15+ jobs per day — consistency beats intensity','Do 3 LeetCode SQL + 2 Python pandas problems every morning','Accept every screening call: each is interview practice, not just opportunity','First offer received: negotiate confidently — you have 175h of prep behind you']},
+],hours:'7.5h',tip:'<strong>You are ready.</strong> 25 days × 7.5 hours = ~190 hours of focused preparation. That is more than most candidates invest in 6 months. Trust the process, keep applying daily, and stay consistent.'},
+};
+
+let active = null;
+
+function phaseColor(key){ return getComputedStyle(document.documentElement).getPropertyValue('--'+key).trim(); }
+
+function render(){
+  const root = document.getElementById('phasesRoot');
+  root.innerHTML='';
+  phases.forEach(ph=>{
+    const col = C[ph.key].color;
+    const block = document.createElement('div');
+    block.className='phase-block';
+    block.innerHTML=`<div class="phase-label"><div class="phase-line"></div><span class="phase-text" style="color:${col}">${ph.label}</span><div class="phase-line"></div></div><div class="days-grid" id="grid-${ph.key}"></div>`;
+    root.appendChild(block);
+    const grid = block.querySelector('.days-grid');
+    ph.days.forEach(d=>{
+      const dd=days[d];
+      const card=document.createElement('div');
+      card.className='day-card';
+      card.id='dc'+d;
+      card.innerHTML=`<div class="day-n">Day ${d}</div><div class="day-title">${dd.label}</div><div class="day-dot" style="background:${col}"></div>`;
+      card.style.setProperty('--h',col);
+      card.addEventListener('click',()=>openDay(d));
+      grid.appendChild(card);
+    });
+  });
+}
+
+function openDay(d){
+  if(active){
+    const prev=document.getElementById('dc'+active);
+    if(prev){prev.style.borderColor='var(--border)';prev.style.borderWidth='1px';}
+  }
+  active=d;
+  const dd=days[d];
+  const col=C[dd.key].color;
+  const dim=C[dd.key].dim;
+  const card=document.getElementById('dc'+d);
+  card.style.borderColor=col;
+  card.style.borderWidth='1.5px';
+
+  document.getElementById('pTitle').textContent=dd.title;
+  document.getElementById('pSub').textContent=dd.sub;
+  const badge=document.getElementById('pBadge');
+  badge.textContent='Day '+d;
+  badge.style.color=col;
+  badge.style.borderColor=col+'55';
+  badge.style.background=dim;
+
+  const tg=document.getElementById('pTopics');
+  tg.innerHTML='';
+  dd.topics.forEach(t=>{
+    const blk=document.createElement('div');
+    blk.className='topic-block';
+    blk.innerHTML=`<div class="topic-block-h" style="color:${col}">${t.h}</div><ul class="topic-list">${t.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    tg.appendChild(blk);
+  });
+
+  document.getElementById('pBar').style.background=col;
+  document.getElementById('pBar').style.width='82%';
+  document.getElementById('pHours').textContent=dd.hours;
+  document.getElementById('pHours').style.color=col;
+  document.getElementById('pTip').innerHTML=dd.tip;
+  document.getElementById('pTip').style.borderColor=col;
+
+  document.getElementById('prevBtn').disabled=d<=1;
+  document.getElementById('nextBtn').disabled=d>=25;
+
+  const panel=document.getElementById('detailPanel');
+  panel.classList.add('show');
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+  updateBars(d);
+}
+
+function navigate(dir){
+  if(!active)return;
+  const nd=active+dir;
+  if(nd>=1&&nd<=25)openDay(nd);
+}
+
+function updateBars(d){
+  const py=d<=5?d*18:90;
+  const sql=d<6?0:Math.min(100,(d-5)*18);
+  const ana=d<11?0:Math.min(100,(d-10)*15);
+  const viz=d<16?0:Math.min(100,(d-15)*18);
+  const job=d<21?0:Math.min(100,(d-20)*20);
+  setBar('py',py);setBar('sql',sql);setBar('ana',ana);setBar('viz',viz);setBar('job',job);
+}
+
+function setBar(key,pct){
+  document.getElementById(key+'-bar').style.width=Math.min(100,pct)+'%';
+  document.getElementById(key+'-pct').textContent=Math.min(100,pct)+'%';
+}
+
+render();
+</script>
+</body>
+</html>
